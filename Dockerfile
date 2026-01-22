@@ -25,11 +25,16 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install --no-cache-dir gunicorn
 
+# Pre-download PaddleOCR models to avoid timeouts on first run
+# We run a small script to trigger the download of English models
+RUN python3 -c "from paddleocr import PaddleOCR; PaddleOCR(lang='en', use_gpu=False)"
+
 # Copy the rest of the application
 COPY . .
 
-# Expose the port the app runs on
-EXPOSE 5000
+# Expose the port (Render uses dynamic ports)
+EXPOSE 10000
 
-# Run the application
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "flask_app:app", "--timeout", "120"]
+# Run the application with a single worker to save RAM 
+# and bind to the port provided by Render
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-10000} --workers 1 --timeout 180 flask_app:app"]
