@@ -1,9 +1,6 @@
-paddlepaddle
-paddleocr==2.7.3
-pydantic<2.0.0
-numpy<2.0.0
+pytesseract
 pdf2image
-opencv-python
+opencv-python-headless
 pillow
 flask
 gunicorn
