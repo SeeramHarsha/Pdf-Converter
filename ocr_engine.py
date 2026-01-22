@@ -39,12 +39,15 @@ def extract_text(file_path: str, lang: str = 'eng') -> str:
                 text = pytesseract.image_to_string(page, lang=lang)
                 if text.strip():
                     full_text.append(text.strip())
-            return "\n\n".join(full_text)
+            # Clean up the text: replace newlines with spaces and remove multiple spaces
+            cleaned_text = " ".join(" ".join(full_text).split())
+            return cleaned_text
 
         elif ext in ['.png', '.jpg', '.jpeg', '.webp']:
             # Handle Image
             with Image.open(file_path) as img:
-                return pytesseract.image_to_string(img, lang=lang)
+                text = pytesseract.image_to_string(img, lang=lang)
+                return " ".join(text.split())
         else:
             return f"Error: Unsupported file format '{ext}'."
             
