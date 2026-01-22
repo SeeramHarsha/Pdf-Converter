@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+.vscode/
+poppler/
+uploads/*
+!uploads/.gitkeep
+test_doc.pdf
+test_image.png
+test_ocr.py
+.agent/

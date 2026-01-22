@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document OCR - PDF & Image to Text</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Document OCR</h1>
+            <p class="subtitle">Extract clean text from scanned PDFs and Images instantly</p>
+        </header>
+
+        <main>
+            <form id="upload-form">
+                <div class="upload-area" id="drop-zone">
+                    <div class="upload-icon">📄</div>
+                    <p id="file-name-display">Click or drag & drop a PDF or Image</p>
+                    <p style="font-size: 0.8rem; color: #9CA3AF;">Supports: PDF, PNG, JPG, WebP</p>
+                    <input type="file" id="file-input" name="file" accept=".pdf, .png, .jpg, .jpeg, .webp">
+                </div>
+
+                <div class="controls">
+                    <select name="lang" id="lang-select">
+                        <option value="en">English (default)</option>
+                        <option value="hi">Hindi + English</option>
+                        <option value="te">Telugu + English</option>
+                        <option value="ta">Tamil + English</option>
+                        <option value="kn">Kannada + English</option>
+                    </select>
+                    <button type="submit" class="btn-primary" id="submit-btn">Extract Text</button>
+                </div>
+            </form>
+
+            <div class="loading" id="loader">
+                <div class="spinner"></div>
+                <p>AI is processing your document... This may take a few seconds.</p>
+            </div>
+
+            <div id="result-area">
+                <div class="result-header">
+                    <strong>Extracted Text</strong>
+                    <div class="actions">
+                        <button class="copy-btn" id="copy-btn">Copy Text</button>
+                        <button class="download-btn" id="download-btn">Download .txt</button>
+                    </div>
+                </div>
+                <textarea id="output-text" readonly></textarea>
+            </div>
+        </main>
+
+        <footer style="margin-top: 2rem; text-align: center; font-size: 0.8rem; color: #9CA3AF;">
+            Powered by PaddleOCR & Python
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
