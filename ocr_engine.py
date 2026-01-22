@@ -33,7 +33,7 @@ def extract_text(file_path: str, lang: str = 'eng') -> str:
             if not os.path.exists(poppler_path):
                 poppler_path = None
 
-            pages = convert_from_path(pdf_path=file_path, dpi=200, poppler_path=poppler_path)
+            pages = convert_from_path(pdf_path=file_path, dpi=150, poppler_path=poppler_path)
             full_text = []
             for page in pages:
                 text = pytesseract.image_to_string(page, lang=lang)

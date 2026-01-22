@@ -27,5 +27,7 @@ COPY . .
 # Render/Cloud Run use dynamic ports
 EXPOSE 10000
 
-# Run with Gunicorn, 2 workers is safe now since Tesseract is light
-CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-10000} --workers 2 --timeout 120 flask_app:app"]
+# Run with Gunicorn
+# --timeout 0 disables gunicorn's internal timeout to let the platform handle it
+# --workers 1 --threads 4 is more stable for CPU-heavy tasks like OCR
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 4 --timeout 0 flask_app:app"]
