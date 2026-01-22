@@ -7,10 +7,12 @@ ENV PYTHONDONTWRITEBYTECODE=1
 
 # Install system dependencies for PaddleOCR and Poppler
 RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx \
+    libgl1 \
+    libglx-mesa0 \
     libglib2.0-0 \
     libgomp1 \
     poppler-utils \
+    ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 # Set the working directory
